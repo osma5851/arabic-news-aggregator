@@ -1,0 +1,2543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجمع الأخبار العربية الذكي</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10b981">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أخبار عربية">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f172a;
+  --bg2: #1e293b;
+  --bg3: #334155;
+  --card: #1e293b;
+  --card-hover: #263548;
+  --border: #334155;
+  --accent: #10b981;
+  --accent2: #3b82f6;
+  --accent3: #f59e0b;
+  --danger: #ef4444;
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --transition: all 0.2s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', 'Tajawal', 'Arial', sans-serif;
+  min-height: 100vh;
+  direction: rtl;
+}
+
+/* ─── HEADER ─── */
+#header {
+  background: rgba(15,23,42,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0 16px;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+.logo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.logo-icon { font-size: 1.6rem; }
+
+/* Search Bar */
+.search-wrap {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+.search-wrap input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 9px 44px 9px 16px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition);
+}
+.search-wrap input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  font-size: 1rem;
+  pointer-events: none;
+}
+.search-clear {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 1rem;
+  display: none;
+}
+
+/* Header Buttons */
+.header-btn {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.header-btn:hover { background: var(--bg3); border-color: var(--accent); }
+.header-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.badge-dot {
+  width: 8px; height: 8px;
+  background: var(--danger);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; }
+  50% { opacity:0.4; }
+}
+
+/* ─── FILTERS BAR ─── */
+#filters-bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#filters-bar::-webkit-scrollbar { display: none; }
+.filters-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  align-items: center;
+}
+.filter-chip {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 5px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+.filter-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.sort-select {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+  margin-right: auto;
+}
+
+/* ─── TRENDING BAR ─── */
+#trending-bar {
+  background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(59,130,246,0.08));
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+}
+.trending-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.trending-inner::-webkit-scrollbar { display: none; }
+.trending-label {
+  color: var(--accent3);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.trend-tag {
+  background: rgba(245,158,11,0.1);
+  border: 1px solid rgba(245,158,11,0.3);
+  color: var(--accent3);
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+.trend-tag:hover { background: rgba(245,158,11,0.2); }
+.trend-count {
+  color: var(--text3);
+  font-size: 0.7rem;
+}
+
+/* ─── MAIN LAYOUT ─── */
+#main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+}
+@media (max-width: 900px) {
+  #main { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+
+/* ─── NEWS GRID ─── */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* ─── NEWS CARD ─── */
+.news-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.news-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+.news-card.featured {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+.news-card.featured .card-img { width: 280px; flex-shrink: 0; }
+@media (max-width: 600px) {
+  .news-card.featured { flex-direction: column; }
+  .news-card.featured .card-img { width: 100%; }
+}
+
+.card-img {
+  height: 180px;
+  background: var(--bg3);
+  overflow: hidden;
+  position: relative;
+}
+.card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.news-card:hover .card-img img { transform: scale(1.04); }
+.card-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--bg2), var(--bg3));
+}
+
+.source-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(15,23,42,0.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  color: var(--text2);
+  font-weight: 600;
+}
+
+.bias-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.bias-neutral { background: rgba(16,185,129,0.2); color: #10b981; }
+.bias-slight { background: rgba(245,158,11,0.2); color: #f59e0b; }
+.bias-strong { background: rgba(239,68,68,0.2); color: #ef4444; }
+
+.card-body {
+  padding: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-category {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-summary {
+  font-size: 0.82rem;
+  color: var(--text2);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+  margin-bottom: 10px;
+}
+.card-summary.ai-summary {
+  background: rgba(16,185,129,0.05);
+  border-right: 2px solid var(--accent);
+  padding-right: 8px;
+  border-radius: 0 4px 4px 0;
+}
+.ai-label {
+  font-size: 0.68rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card-time {
+  font-size: 0.72rem;
+  color: var(--text3);
+  flex: 1;
+}
+.card-actions {
+  display: flex;
+  gap: 6px;
+}
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  font-size: 1rem;
+  padding: 4px;
+  border-radius: 6px;
+  transition: var(--transition);
+  line-height: 1;
+}
+.action-btn:hover { color: var(--accent); background: rgba(16,185,129,0.1); }
+.action-btn.favorited { color: #ef4444; }
+.action-btn.playing { color: var(--accent); animation: soundPulse 1s infinite; }
+@keyframes soundPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Cluster badge */
+.cluster-badge {
+  font-size: 0.7rem;
+  background: rgba(59,130,246,0.15);
+  color: var(--accent2);
+  border: 1px solid rgba(59,130,246,0.3);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+.sidebar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.sidebar-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+/* Favorites */
+.fav-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.fav-item:last-child { border-bottom: none; }
+.fav-item-title {
+  font-size: 0.8rem;
+  color: var(--text2);
+  line-height: 1.4;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.fav-source { font-size: 0.7rem; color: var(--accent); }
+.fav-remove {
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  padding: 2px;
+}
+.fav-remove:hover { color: var(--danger); }
+
+/* Bias Chart */
+.bias-chart { display: flex; flex-direction: column; gap: 8px; }
+.bias-row { display: flex; align-items: center; gap: 8px; }
+.bias-source-name { font-size: 0.78rem; color: var(--text2); width: 80px; text-align: right; flex-shrink: 0; }
+.bias-bar-wrap { flex: 1; background: var(--bg3); border-radius: 4px; height: 8px; overflow: hidden; }
+.bias-bar { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.bias-score-label { font-size: 0.7rem; color: var(--text3); width: 35px; text-align: left; flex-shrink: 0; }
+
+/* Source Stats */
+.source-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+.source-stat:last-child { border-bottom: none; }
+.source-stat-name { font-size: 0.82rem; color: var(--text2); }
+.source-stat-count {
+  background: rgba(16,185,129,0.1);
+  color: var(--accent);
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ─── CLUSTER VIEW ─── */
+.cluster-group {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.cluster-header {
+  background: rgba(59,130,246,0.08);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.cluster-icon { font-size: 1.2rem; }
+.cluster-topic { font-size: 0.95rem; font-weight: 700; flex: 1; }
+.cluster-count {
+  background: rgba(59,130,246,0.2);
+  color: var(--accent2);
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.cluster-toggle { color: var(--text3); transition: transform 0.2s; }
+.cluster-toggle.open { transform: rotate(180deg); }
+.cluster-items { display: none; }
+.cluster-items.open { display: block; }
+.cluster-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.cluster-item:last-child { border-bottom: none; }
+.cluster-item:hover { background: var(--card-hover); }
+.cluster-item-source {
+  font-size: 0.72rem;
+  background: var(--bg3);
+  color: var(--text2);
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cluster-item-title { font-size: 0.85rem; color: var(--text); flex: 1; line-height: 1.4; }
+.cluster-item-time { font-size: 0.7rem; color: var(--text3); flex-shrink: 0; }
+
+/* ─── MODALS ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--bg3);
+  border: none;
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding-left: 40px;
+  line-height: 1.5;
+}
+.modal-source-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.modal-source-badge {
+  background: rgba(16,185,129,0.1);
+  color: var(--accent);
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.modal-time { font-size: 0.8rem; color: var(--text3); }
+.modal-ai-summary {
+  background: rgba(16,185,129,0.06);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.modal-ai-label {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.modal-summary-text {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text2);
+}
+.modal-bias-section {
+  background: var(--bg2);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.modal-bias-title { font-size: 0.8rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.modal-related { margin-bottom: 16px; }
+.modal-related-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text2); }
+.modal-related-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.modal-related-item:hover { background: var(--bg3); }
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.modal-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+.modal-btn:hover { background: var(--bg3); }
+.modal-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.modal-btn.primary:hover { background: #0ea570; }
+
+/* ─── SETTINGS PANEL ─── */
+#settings-panel {
+  position: fixed;
+  top: 0;
+  left: -360px;
+  width: 360px;
+  height: 100vh;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  z-index: 300;
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  padding: 24px 16px;
+}
+#settings-panel.open { left: 0; }
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 299;
+  display: none;
+}
+.settings-overlay.open { display: block; }
+.settings-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.settings-section { margin-bottom: 20px; }
+.settings-section-title {
+  font-size: 0.8rem;
+  color: var(--text3);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.settings-item:last-child { border-bottom: none; }
+.settings-label { font-size: 0.88rem; color: var(--text2); }
+.toggle {
+  width: 44px; height: 24px;
+  background: var(--bg3);
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+  border: none;
+  flex-shrink: 0;
+}
+.toggle.on { background: var(--accent); }
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px; right: 3px;
+  width: 18px; height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.toggle.on::after { transform: translateX(-20px); }
+.settings-input {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  width: 180px;
+  outline: none;
+}
+.settings-input:focus { border-color: var(--accent); }
+.settings-btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: var(--transition);
+  margin-top: 10px;
+}
+.settings-btn:hover { background: #0ea570; }
+
+/* ─── TOAST ─── */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 0.88rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  animation: slideUp 0.3s ease;
+  white-space: nowrap;
+}
+.toast.success { border-color: var(--accent); }
+.toast.error { border-color: var(--danger); }
+@keyframes slideUp {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* ─── LOADING ─── */
+.loading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.skeleton {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  animation: shimmer 1.5s infinite;
+}
+.skel-img { height: 180px; background: var(--bg3); }
+.skel-body { padding: 14px; }
+.skel-line {
+  height: 12px;
+  background: var(--bg3);
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.skel-line.short { width: 60%; }
+.skel-line.medium { width: 80%; }
+@keyframes shimmer {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ─── AUDIO PLAYER ─── */
+#audio-player {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+  z-index: 150;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(12px);
+}
+#audio-player.visible { display: flex; }
+.player-title {
+  flex: 1;
+  font-size: 0.82rem;
+  color: var(--text2);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.player-btn {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.player-close {
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* ─── PWA INSTALL BANNER ─── */
+#install-banner {
+  background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(59,130,246,0.15));
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 16px 0;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+#install-banner.visible { display: flex; }
+.install-text { flex: 1; font-size: 0.85rem; color: var(--text2); }
+.install-btn {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 7px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.install-dismiss {
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* ─── EMPTY STATE ─── */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text3);
+}
+.empty-icon { font-size: 4rem; margin-bottom: 16px; }
+.empty-text { font-size: 1rem; }
+
+/* ─── VIEW TABS ─── */
+.view-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.view-tab {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text2);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  transition: var(--transition);
+}
+.view-tab.active { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+
+/* ─── NOTIFICATION DROPDOWN ─── */
+.notif-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 300px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  z-index: 200;
+  display: none;
+  direction: rtl;
+}
+.notif-dropdown.open { display: block; }
+.notif-header { font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.notif-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item-title { font-size: 0.8rem; color: var(--text2); line-height: 1.4; }
+.notif-item-time { font-size: 0.7rem; color: var(--text3); margin-top: 2px; }
+.notif-wrap { position: relative; }
+
+/* ─── RESPONSIVENESS ─── */
+@media (max-width: 600px) {
+  .header-inner { padding: 8px 0; }
+  .logo { font-size: 1.1rem; }
+  .news-grid { grid-template-columns: 1fr; }
+  #settings-panel { width: 100%; left: -100%; }
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">📰</span>
+      <span>أخبار عربية</span>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث في الأخبار..." oninput="handleSearch(this.value)" dir="rtl">
+      <span class="search-clear" id="searchClear" onclick="clearSearch()">✕</span>
+    </div>
+
+    <div class="notif-wrap" id="notifWrap">
+      <button class="header-btn" onclick="toggleNotifications()" title="الإشعارات">
+        🔔 <span id="notifCount" style="background:#ef4444;color:#fff;border-radius:10px;padding:1px 6px;font-size:0.7rem;display:none">0</span>
+        <div class="badge-dot" id="notifDot"></div>
+      </button>
+      <div class="notif-dropdown" id="notifDropdown">
+        <div class="notif-header">الإشعارات <span id="notifEnableBtn" onclick="requestNotificationPermission()" style="color:var(--accent);cursor:pointer;font-weight:normal;font-size:0.75rem">تفعيل</span></div>
+        <div id="notifList"><div style="color:var(--text3);font-size:0.82rem;padding:8px 0">لا توجد إشعارات بعد</div></div>
+      </div>
+    </div>
+
+    <button class="header-btn" onclick="toggleSettings()" title="الإعدادات">⚙️ إعدادات</button>
+    <button class="header-btn" id="refreshBtn" onclick="fetchAllNews()" title="تحديث">🔄</button>
+  </div>
+</header>
+
+<!-- PWA INSTALL BANNER -->
+<div id="install-banner">
+  <span style="font-size:1.4rem">📱</span>
+  <span class="install-text">ثبّت التطبيق على جهازك للوصول السريع والعمل بدون انترنت</span>
+  <button class="install-btn" onclick="installPWA()">تثبيت</button>
+  <button class="install-dismiss" onclick="dismissInstall()">✕</button>
+</div>
+
+<!-- FILTERS BAR -->
+<div id="filters-bar">
+  <div class="filters-inner">
+    <button class="filter-chip active" onclick="filterByCategory('all', this)">الكل</button>
+    <button class="filter-chip" onclick="filterByCategory('politics', this)">سياسة</button>
+    <button class="filter-chip" onclick="filterByCategory('economy', this)">اقتصاد</button>
+    <button class="filter-chip" onclick="filterByCategory('technology', this)">تكنولوجيا</button>
+    <button class="filter-chip" onclick="filterByCategory('sports', this)">رياضة</button>
+    <button class="filter-chip" onclick="filterByCategory('health', this)">صحة</button>
+    <button class="filter-chip" onclick="filterByCategory('science', this)">علوم</button>
+    <button class="filter-chip" onclick="filterByCategory('culture', this)">ثقافة</button>
+    <button class="filter-chip" onclick="filterByCategory('world', this)">العالم</button>
+    <select class="sort-select" id="sortSelect" onchange="sortNews(this.value)">
+      <option value="date">الأحدث</option>
+      <option value="trending">الأكثر تداولاً</option>
+      <option value="source">المصدر</option>
+    </select>
+  </div>
+</div>
+
+<!-- TRENDING BAR -->
+<div id="trending-bar">
+  <div class="trending-inner">
+    <span class="trending-label">🔥 ترند:</span>
+    <div id="trendingTags">
+      <span class="trend-tag" style="opacity:0.5">جارٍ التحميل...</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="content-area">
+    <div class="view-tabs">
+      <button class="view-tab active" onclick="setView('grid', this)">🗂️ شبكة</button>
+      <button class="view-tab" onclick="setView('cluster', this)">🔗 مجموعات</button>
+      <button class="view-tab" onclick="setView('favorites', this)">❤️ المحفوظات</button>
+      <button class="view-tab" onclick="setView('bias', this)">⚖️ تحليل التحيز</button>
+    </div>
+
+    <!-- Grid View -->
+    <div id="gridView">
+      <div id="newsGrid" class="news-grid">
+        <!-- Skeleton loaders -->
+        <div class="skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line short"></div><div class="skel-line medium"></div><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+        <div class="skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line short"></div><div class="skel-line medium"></div><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+        <div class="skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line short"></div><div class="skel-line medium"></div><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+        <div class="skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line short"></div><div class="skel-line medium"></div><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+        <div class="skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line short"></div><div class="skel-line medium"></div><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+        <div class="skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line short"></div><div class="skel-line medium"></div><div class="skel-line"></div><div class="skel-line short"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Cluster View -->
+    <div id="clusterView" style="display:none">
+      <div id="clusterContainer"></div>
+    </div>
+
+    <!-- Favorites View -->
+    <div id="favoritesView" style="display:none">
+      <div id="favoritesGrid" class="news-grid"></div>
+    </div>
+
+    <!-- Bias Analysis View -->
+    <div id="biasView" style="display:none">
+      <div id="biasContainer"></div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- Favorites Widget -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">❤️ المحفوظة</div>
+      <div id="favListSidebar"><div style="color:var(--text3);font-size:0.82rem">لم تحفظ أي خبر بعد</div></div>
+    </div>
+    <!-- Trending Topics -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">📈 المواضيع الرائجة</div>
+      <div id="trendingList"></div>
+    </div>
+    <!-- Source Stats -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">📊 إحصاء المصادر</div>
+      <div id="sourceStats"></div>
+    </div>
+    <!-- Bias Overview -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">⚖️ مؤشر التحيز</div>
+      <div class="bias-chart" id="biasChart"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- NEWS DETAIL MODAL -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="settings-overlay" id="settingsOverlay" onclick="toggleSettings()"></div>
+<div id="settings-panel">
+  <div class="settings-title">
+    <span>⚙️ الإعدادات</span>
+    <button style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:1.2rem" onclick="toggleSettings()">✕</button>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-section-title">مفتاح OpenAI API</div>
+    <div style="margin-bottom:8px">
+      <input class="settings-input" type="password" id="openaiKey" placeholder="sk-..." style="width:100%;margin-bottom:8px" oninput="saveApiKey(this.value)">
+      <div style="font-size:0.72rem;color:var(--text3)">يُستخدم للتلخيص الذكي وكشف التحيز. يبقى محلياً على جهازك.</div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-section-title">الميزات</div>
+    <div class="settings-item">
+      <span class="settings-label">التلخيص الذكي (AI)</span>
+      <button class="toggle on" id="aiSummaryToggle" onclick="toggleFeature('aiSummary', this)"></button>
+    </div>
+    <div class="settings-item">
+      <span class="settings-label">التحديث التلقائي</span>
+      <button class="toggle on" id="autoRefreshToggle" onclick="toggleFeature('autoRefresh', this)"></button>
+    </div>
+    <div class="settings-item">
+      <span class="settings-label">الإشعارات الذكية</span>
+      <button class="toggle" id="notifToggle" onclick="toggleFeature('notifications', this)"></button>
+    </div>
+    <div class="settings-item">
+      <span class="settings-label">كشف التحيز</span>
+      <button class="toggle on" id="biasToggle" onclick="toggleFeature('bias', this)"></button>
+    </div>
+    <div class="settings-item">
+      <span class="settings-label">تجميع القصص</span>
+      <button class="toggle on" id="clusterToggle" onclick="toggleFeature('clustering', this)"></button>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-section-title">المصادر</div>
+    <div id="sourceToggles"></div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-section-title">الصوت (TTS)</div>
+    <div class="settings-item">
+      <span class="settings-label">مزود الصوت</span>
+      <select class="sort-select" id="ttsProvider" onchange="saveSetting('ttsProvider', this.value)">
+        <option value="browser">المتصفح (مجاني)</option>
+        <option value="openai">OpenAI TTS</option>
+      </select>
+    </div>
+    <div class="settings-item">
+      <span class="settings-label">سرعة الصوت</span>
+      <select class="sort-select" id="ttsSpeed" onchange="saveSetting('ttsSpeed', this.value)">
+        <option value="0.8">بطيء</option>
+        <option value="1" selected>عادي</option>
+        <option value="1.2">سريع</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="settings-btn" onclick="fetchAllNews()">🔄 تحديث الأخبار الآن</button>
+  <button class="settings-btn" style="background:var(--bg3);margin-top:8px" onclick="clearCache()">🗑️ مسح التخزين المؤقت</button>
+</div>
+
+<!-- AUDIO PLAYER -->
+<div id="audio-player">
+  <button class="player-btn" id="playerPlayBtn" onclick="togglePlayback()">⏸</button>
+  <span class="player-title" id="playerTitle">يُشغّل...</span>
+  <button class="player-close" onclick="closePlayer()">✕</button>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  ARABIC NEWS AGGREGATOR — FULL PRODUCTION APP
+//  All 10 Enhancements Integrated
+// ═══════════════════════════════════════════════════════════════
+
+// ─── STATE ───────────────────────────────────────────────────
+const STATE = {
+  articles: [],
+  filtered: [],
+  favorites: JSON.parse(localStorage.getItem('ara_favorites') || '[]'),
+  notifications: JSON.parse(localStorage.getItem('ara_notifications') || '[]'),
+  settings: JSON.parse(localStorage.getItem('ara_settings') || JSON.stringify({
+    aiSummary: true,
+    autoRefresh: true,
+    notifications: false,
+    bias: true,
+    clustering: true,
+    ttsProvider: 'browser',
+    ttsSpeed: '1'
+  })),
+  openaiKey: localStorage.getItem('ara_openai_key') || '',
+  currentCategory: 'all',
+  currentSort: 'date',
+  currentView: 'grid',
+  searchQuery: '',
+  trendingTopics: [],
+  clusters: [],
+  biasData: {},
+  currentAudio: null,
+  currentArticle: null,
+  summaryCache: JSON.parse(localStorage.getItem('ara_summary_cache') || '{}'),
+  deferredPrompt: null,
+  isLoading: false,
+  lastFetch: 0
+};
+
+// ─── SOURCES (Enhancement #10 — Expanded) ────────────────────
+const SOURCES = [
+  // Tier 1 — Major Pan-Arab
+  { id: 'aljazeera',     name: 'الجزيرة',       lang: 'ar', region: 'gulf',   bias: 0.3,
+    rss: 'https://www.aljazeera.net/xml/rss/aljazeera.xml',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.aljazeera.net%2Fxml%2Frss%2Faljazeera.xml&count=15',
+    icon: '🎙' },
+  { id: 'alarabiya',     name: 'العربية',        lang: 'ar', region: 'gulf',   bias: -0.2,
+    rss: 'https://www.alarabiya.net/ar.rss',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.alarabiya.net%2Far.rss&count=15',
+    icon: '📡' },
+  { id: 'bbc_arabic',    name: 'BBC عربي',       lang: 'ar', region: 'intl',   bias: 0.0,
+    rss: 'https://feeds.bbci.co.uk/arabic/rss.xml',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Farabic%2Frss.xml&count=15',
+    icon: '🌍' },
+  { id: 'rt_arabic',     name: 'RT عربي',        lang: 'ar', region: 'intl',   bias: -0.5,
+    rss: 'https://arabic.rt.com/rss/',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Farabic.rt.com%2Frss%2F&count=15',
+    icon: '📺' },
+  { id: 'skynews_arabia',name: 'سكاي نيوز عربية', lang: 'ar', region: 'gulf',   bias: -0.15,
+    rss: 'https://www.skynewsarabia.com/rss.xml',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.skynewsarabia.com%2Frss.xml&count=15',
+    icon: '🌐' },
+  { id: 'france24',      name: 'فرانس 24',       lang: 'ar', region: 'intl',   bias: 0.05,
+    rss: 'https://www.france24.com/ar/rss',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.france24.com%2Far%2Frss&count=15',
+    icon: '🗼' },
+  { id: 'reuters_arabic', name: 'رويترز عربي',   lang: 'ar', region: 'intl',   bias: 0.0,
+    rss: 'https://feeds.reuters.com/reuters/arabicNews',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.reuters.com%2Freuters%2FarabicNews&count=15',
+    icon: '🗞' },
+  // Tier 2 — Regional
+  { id: 'gulf_news',     name: 'خليج تايمز',     lang: 'ar', region: 'gulf',   bias: -0.1,
+    rss: 'https://gulfnews.com/rss',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fgulfnews.com%2Frss&count=10',
+    icon: '🇦🇪' },
+  { id: 'sharq',         name: 'الشرق',           lang: 'ar', region: 'gulf',   bias: -0.2,
+    rss: 'https://www.alsharq.net.sa/rss',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.alsharq.net.sa%2Frss&count=10',
+    icon: '🌅' },
+  { id: 'aawsat',        name: 'الشرق الأوسط',   lang: 'ar', region: 'intl',   bias: -0.2,
+    rss: 'https://aawsat.com/rss',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Faawsat.com%2Frss&count=10',
+    icon: '🗺' },
+  { id: 'masrawy',       name: 'مصراوي',          lang: 'ar', region: 'egypt',  bias: -0.1,
+    rss: 'https://www.masrawy.com/rss',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.masrawy.com%2Frss&count=10',
+    icon: '🇪🇬' },
+  { id: 'youm7',         name: 'اليوم السابع',    lang: 'ar', region: 'egypt',  bias: -0.3,
+    rss: 'https://www.youm7.com/rss',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.youm7.com%2Frss&count=10',
+    icon: '📰' },
+  { id: 'morocco_world', name: 'العالم المغربي',  lang: 'ar', region: 'maghreb',bias: 0.0,
+    rss: 'https://www.moroccoworldnews.com/feed/',
+    proxy: 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.moroccoworldnews.com%2Ffeed%2F&count=10',
+    icon: '🇲🇦' }
+];
+
+// Categories keyword map
+const CATEGORY_KEYWORDS = {
+  politics:   ['سياس','حكوم','وزير','رئيس','برلمان','انتخاب','دبلوماس','قانون','حزب'],
+  economy:    ['اقتصاد','مال','نفط','بورصة','تجارة','ميزانية','استثمار','بنك','سعر','ذهب'],
+  technology: ['تكنولوجيا','ذكاء اصطناعي','تقني','رقمي','برمجة','إنترنت','فضاء','ابتكار','روبوت'],
+  sports:     ['رياضة','كرة','مباراة','بطولة','لاعب','فريق','نادي','دوري','أولمبي','ملاعب'],
+  health:     ['صحة','طب','مرض','علاج','دواء','مستشفى','وباء','لقاح','غذاء','رياضة'],
+  science:    ['علم','بحث','اكتشاف','فضاء','ناسا','جامعة','دراسة','تجربة','مختبر'],
+  culture:    ['ثقافة','فن','أدب','موسيقى','سينما','مهرجان','كتاب','شعر','تراث'],
+  world:      ['دولي','عالمي','أمريكا','أوروبا','روسيا','الصين','الهند','أفريقيا','أوكرانيا']
+};
+
+// ─── INITIALIZATION ───────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  registerServiceWorker();
+  setupPWAInstall();
+  fetchAllNews();
+  setupAutoRefresh();
+  setupSourceToggles();
+
+  // Restore OpenAI key
+  if (STATE.openaiKey) {
+    const el = document.getElementById('openaiKey');
+    if (el) el.value = STATE.openaiKey;
+  }
+});
+
+// ─── SERVICE WORKER (PWA #7) ──────────────────────────────────
+async function registerServiceWorker() {
+  if ('serviceWorker' in navigator) {
+    try {
+      await navigator.serviceWorker.register('/sw.js');
+    } catch(e) { console.warn('SW registration failed:', e); }
+  }
+}
+
+// ─── PWA INSTALL (#7) ─────────────────────────────────────────
+function setupPWAInstall() {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    STATE.deferredPrompt = e;
+    const banner = document.getElementById('install-banner');
+    if (banner && !localStorage.getItem('ara_pwa_dismissed')) {
+      banner.classList.add('visible');
+    }
+  });
+}
+async function installPWA() {
+  if (!STATE.deferredPrompt) return;
+  STATE.deferredPrompt.prompt();
+  const { outcome } = await STATE.deferredPrompt.userChoice;
+  if (outcome === 'accepted') toast('تم تثبيت التطبيق بنجاح!', 'success');
+  STATE.deferredPrompt = null;
+  document.getElementById('install-banner').classList.remove('visible');
+}
+function dismissInstall() {
+  localStorage.setItem('ara_pwa_dismissed', '1');
+  document.getElementById('install-banner').classList.remove('visible');
+}
+
+// ─── FETCH ALL NEWS (#10 Expanded Sources) ────────────────────
+async function fetchAllNews() {
+  if (STATE.isLoading) return;
+  STATE.isLoading = true;
+
+  const btn = document.getElementById('refreshBtn');
+  if (btn) btn.textContent = '⏳';
+
+  // Load from cache first
+  const cached = JSON.parse(sessionStorage.getItem('ara_articles') || 'null');
+  if (cached && Date.now() - STATE.lastFetch < 5 * 60 * 1000) {
+    STATE.articles = cached;
+    processArticles();
+    STATE.isLoading = false;
+    if (btn) btn.textContent = '🔄';
+    return;
+  }
+
+  // Get enabled sources
+  const enabledSources = SOURCES.filter(s => {
+    const pref = localStorage.getItem(`ara_source_${s.id}`);
+    return pref !== 'false';
+  });
+
+  try {
+    const results = await Promise.allSettled(
+      enabledSources.map(source => fetchSourceNews(source))
+    );
+
+    const allArticles = [];
+    results.forEach((result, i) => {
+      if (result.status === 'fulfilled' && result.value) {
+        allArticles.push(...result.value);
+      }
+    });
+
+    // Sort by date descending
+    allArticles.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    STATE.articles = allArticles;
+    STATE.lastFetch = Date.now();
+    sessionStorage.setItem('ara_articles', JSON.stringify(allArticles));
+
+    processArticles();
+    toast(`تم تحميل ${allArticles.length} خبر من ${enabledSources.length} مصدر`, 'success');
+
+    // Check for breaking news notifications (#1)
+    checkBreakingNews(allArticles);
+
+  } catch(e) {
+    console.error('Fetch error:', e);
+    // Use mock data if fetch fails
+    STATE.articles = generateMockArticles();
+    processArticles();
+    toast('تعذّر الاتصال — تم عرض بيانات تجريبية', 'error');
+  }
+
+  STATE.isLoading = false;
+  if (btn) btn.textContent = '🔄';
+}
+
+async function fetchSourceNews(source) {
+  try {
+    const resp = await fetch(source.proxy, { signal: AbortSignal.timeout(8000) });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    if (!data.items) throw new Error('No items');
+
+    return data.items.slice(0, 15).map(item => ({
+      id: btoa(item.link || item.title || Math.random().toString()).slice(0, 16),
+      title: item.title || '',
+      summary: item.description ? cleanHTML(item.description).slice(0, 300) : '',
+      aiSummary: null,
+      url: item.link || '#',
+      image: item.enclosure?.link || item.thumbnail || extractImageFromHTML(item.description) || '',
+      date: item.pubDate || new Date().toISOString(),
+      source: source.id,
+      sourceName: source.name,
+      sourceIcon: source.icon,
+      category: classifyCategory(item.title + ' ' + (item.description || '')),
+      bias: computeBias(source, item.title),
+      trendScore: 0,
+      clusterGroup: null
+    }));
+  } catch(e) {
+    console.warn(`Failed to fetch ${source.name}:`, e.message);
+    return null;
+  }
+}
+
+// Mock data for offline / fetch-failed fallback
+function generateMockArticles() {
+  const mockData = [
+    { title: 'الأمم المتحدة تدعو إلى وقف فوري لإطلاق النار في المنطقة', category: 'politics', source: 'aljazeera', sourceName: 'الجزيرة', sourceIcon: '🎙' },
+    { title: 'ارتفاع أسعار النفط بعد قرارات أوبك+ الجديدة', category: 'economy', source: 'alarabiya', sourceName: 'العربية', sourceIcon: '📡' },
+    { title: 'شركة تكنولوجية سعودية تطلق خدمة ذكاء اصطناعي جديدة', category: 'technology', source: 'bbc_arabic', sourceName: 'BBC عربي', sourceIcon: '🌍' },
+    { title: 'منتخب مصر يتأهل لنهائي كأس الأمم الأفريقية', category: 'sports', source: 'skynews_arabia', sourceName: 'سكاي نيوز عربية', sourceIcon: '🌐' },
+    { title: 'دراسة جديدة تكشف فوائد التمر على صحة القلب', category: 'health', source: 'france24', sourceName: 'فرانس 24', sourceIcon: '🗼' },
+    { title: 'ناسا تكشف عن صور جديدة من منظومة شمسية مجاورة', category: 'science', source: 'rt_arabic', sourceName: 'RT عربي', sourceIcon: '📺' },
+    { title: 'مهرجان أبوظبي الثقافي يستضيف نخبة من الفنانين العرب', category: 'culture', source: 'gulf_news', sourceName: 'خليج تايمز', sourceIcon: '🇦🇪' },
+    { title: 'مباحثات دولية حول ملف المناخ في قمة الأمم المتحدة', category: 'world', source: 'reuters_arabic', sourceName: 'رويترز عربي', sourceIcon: '🗞' },
+    { title: 'الاقتصاد المغربي ينمو بنسبة قياسية في الربع الأول', category: 'economy', source: 'morocco_world', sourceName: 'العالم المغربي', sourceIcon: '🇲🇦' },
+    { title: 'مصر تطلق مشروع الحزام الأخضر لمواجهة التصحر', category: 'science', source: 'masrawy', sourceName: 'مصراوي', sourceIcon: '🇪🇬' },
+    { title: 'قمة خليجية لبحث التعاون الاقتصادي المشترك', category: 'politics', source: 'sharq', sourceName: 'الشرق', sourceIcon: '🌅' },
+    { title: 'إطلاق منصة رقمية عربية موحدة للتعليم الإلكتروني', category: 'technology', source: 'aawsat', sourceName: 'الشرق الأوسط', sourceIcon: '🗺' },
+    { title: 'تصاعد التوترات في منطقة الساحل الأفريقي', category: 'world', source: 'aljazeera', sourceName: 'الجزيرة', sourceIcon: '🎙' },
+    { title: 'انطلاق دوري المحترفين السعودي بمشاركة نجوم عالميين', category: 'sports', source: 'alarabiya', sourceName: 'العربية', sourceIcon: '📡' },
+    { title: 'الذكاء الاصطناعي يساعد في تشخيص سرطان الجلد مبكراً', category: 'health', source: 'bbc_arabic', sourceName: 'BBC عربي', sourceIcon: '🌍' }
+  ];
+
+  return mockData.map((m, i) => ({
+    id: `mock_${i}`,
+    title: m.title,
+    summary: `تفاصيل الخبر: ${m.title}. تابعوا معنا آخر المستجدات والتطورات المتعلقة بهذا الموضوع من مصادر موثوقة.`,
+    aiSummary: null,
+    url: '#',
+    image: '',
+    date: new Date(Date.now() - i * 3600000).toISOString(),
+    source: m.source,
+    sourceName: m.sourceName,
+    sourceIcon: m.sourceIcon,
+    category: m.category,
+    bias: (Math.random() - 0.5) * 0.6,
+    trendScore: Math.floor(Math.random() * 100),
+    clusterGroup: null
+  }));
+}
+
+// ─── PROCESS ARTICLES ─────────────────────────────────────────
+function processArticles() {
+  computeTrending(STATE.articles);    // #5 Trending
+  clusterArticles(STATE.articles);    // #4 Clustering
+  computeBiasOverview(STATE.articles); // #9 Bias
+  applyFilters();
+  renderSidebar();
+}
+
+// ─── CATEGORY CLASSIFIER (#3) ────────────────────────────────
+function classifyCategory(text) {
+  if (!text) return 'world';
+  for (const [cat, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
+    if (keywords.some(kw => text.includes(kw))) return cat;
+  }
+  return 'world';
+}
+
+// ─── TRENDING TOPICS (#5) ────────────────────────────────────
+function computeTrending(articles) {
+  const wordFreq = {};
+  const stopWords = new Set(['في','من','على','إلى','عن','مع','أن','هذا','هذه','التي','الذي','كان','بعد','قبل','حتى','إذا','كل','لا','ما','هو','هي','وأن','كما','أو','الأ','التي','وفي','وقد','أكد','أشار']);
+
+  articles.forEach(a => {
+    const words = (a.title + ' ' + a.summary).split(/[\s،,،.؟!]+/);
+    words.forEach(w => {
+      w = w.trim().replace(/[^\u0600-\u06FF\u0750-\u077F]/g, '');
+      if (w.length > 3 && !stopWords.has(w)) {
+        wordFreq[w] = (wordFreq[w] || 0) + 1;
+      }
+    });
+  });
+
+  const sorted = Object.entries(wordFreq)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 20)
+    .filter(([w]) => w.length > 3);
+
+  STATE.trendingTopics = sorted;
+
+  // Update trending bar
+  const container = document.getElementById('trendingTags');
+  if (container) {
+    container.innerHTML = sorted.slice(0, 12).map(([word, count]) =>
+      `<span class="trend-tag" onclick="handleSearch('${word}')">${word} <span class="trend-count">${count}</span></span>`
+    ).join('');
+  }
+
+  // Update trending list in sidebar
+  const list = document.getElementById('trendingList');
+  if (list) {
+    list.innerHTML = sorted.slice(0, 8).map(([word, count], i) => `
+      <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="handleSearch('${word}')">
+        <span style="color:var(--accent3);font-size:0.8rem;font-weight:700;width:20px">#${i+1}</span>
+        <span style="font-size:0.85rem;color:var(--text2);flex:1">${word}</span>
+        <span style="font-size:0.72rem;color:var(--text3)">${count} مرة</span>
+      </div>
+    `).join('');
+  }
+}
+
+// ─── STORY CLUSTERING (#4) ───────────────────────────────────
+function clusterArticles(articles) {
+  if (!STATE.settings.clustering) {
+    STATE.clusters = [];
+    return;
+  }
+
+  const clusters = [];
+  const used = new Set();
+
+  articles.forEach((article, i) => {
+    if (used.has(i)) return;
+    const group = [article];
+    used.add(i);
+
+    const titleWords = getKeywords(article.title);
+    articles.forEach((other, j) => {
+      if (i === j || used.has(j)) return;
+      const otherWords = getKeywords(other.title);
+      const common = titleWords.filter(w => otherWords.includes(w)).length;
+      const similarity = common / Math.max(titleWords.length, otherWords.length, 1);
+      if (similarity > 0.35) {
+        group.push(other);
+        used.add(j);
+      }
+    });
+
+    if (group.length > 1) {
+      clusters.push({
+        id: `cluster_${i}`,
+        topic: extractTopic(group),
+        articles: group,
+        icon: getCategoryIcon(group[0].category)
+      });
+    }
+  });
+
+  STATE.clusters = clusters;
+
+  // Tag articles with cluster IDs
+  clusters.forEach(c => {
+    c.articles.forEach(a => { a.clusterGroup = c.id; });
+  });
+}
+
+function getKeywords(text) {
+  if (!text) return [];
+  const stop = new Set(['في','من','على','إلى','عن','مع','أن','هذا','التي','الذي','كان','بعد','قبل','حتى','كل','لا','ما','هو','هي']);
+  return text.split(/[\s،,،.؟!]+/)
+    .map(w => w.replace(/[^\u0600-\u06FF]/g, '').trim())
+    .filter(w => w.length > 2 && !stop.has(w));
+}
+
+function extractTopic(group) {
+  const allWords = group.flatMap(a => getKeywords(a.title));
+  const freq = {};
+  allWords.forEach(w => freq[w] = (freq[w] || 0) + 1);
+  const top = Object.entries(freq).sort((a,b) => b[1]-a[1]).slice(0, 3).map(([w]) => w);
+  return top.join(' — ') || group[0].title.slice(0, 40) + '...';
+}
+
+function getCategoryIcon(cat) {
+  const icons = { politics:'🏛', economy:'💰', technology:'💻', sports:'⚽', health:'🏥', science:'🔭', culture:'🎭', world:'🌍' };
+  return icons[cat] || '📰';
+}
+
+// ─── BIAS DETECTION (#9) ─────────────────────────────────────
+function computeBias(source, title) {
+  const sourceInfo = SOURCES.find(s => s.id === source.id || s.id === source);
+  const baseBias = sourceInfo ? sourceInfo.bias : 0;
+  // Simple title sentiment adjustment
+  const positiveWords = ['نجاح','انتصار','تقدم','ازدهار','سلام','نمو','اتفاق'];
+  const negativeWords = ['فشل','انهيار','تهديد','أزمة','كارثة','هجوم','اغتيال','انتهاك'];
+  let adjustment = 0;
+  positiveWords.forEach(w => { if (title && title.includes(w)) adjustment += 0.1; });
+  negativeWords.forEach(w => { if (title && title.includes(w)) adjustment -= 0.1; });
+  return Math.max(-1, Math.min(1, baseBias + adjustment));
+}
+
+function computeBiasOverview(articles) {
+  const bySource = {};
+  articles.forEach(a => {
+    if (!bySource[a.sourceName]) bySource[a.sourceName] = { total: 0, count: 0, source: a.source };
+    bySource[a.sourceName].total += a.bias;
+    bySource[a.sourceName].count++;
+  });
+
+  const biasData = Object.entries(bySource).map(([name, d]) => ({
+    name,
+    source: d.source,
+    avg: d.total / d.count,
+    count: d.count
+  })).sort((a, b) => Math.abs(b.avg) - Math.abs(a.avg));
+
+  STATE.biasData = biasData;
+  renderBiasChart(biasData);
+}
+
+function renderBiasChart(biasData) {
+  const el = document.getElementById('biasChart');
+  if (!el) return;
+  el.innerHTML = biasData.slice(0, 8).map(d => {
+    const pct = Math.abs(d.avg) * 100;
+    const color = pct < 20 ? '#10b981' : pct < 40 ? '#f59e0b' : '#ef4444';
+    const label = pct < 20 ? 'محايد' : pct < 40 ? 'خفيف' : 'قوي';
+    return `
+      <div class="bias-row">
+        <span class="bias-source-name">${d.name}</span>
+        <div class="bias-bar-wrap">
+          <div class="bias-bar" style="width:${Math.min(100,pct)}%;background:${color}"></div>
+        </div>
+        <span class="bias-score-label" style="color:${color}">${label}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function getBiasClass(bias) {
+  const abs = Math.abs(bias);
+  if (abs < 0.2) return 'bias-neutral';
+  if (abs < 0.4) return 'bias-slight';
+  return 'bias-strong';
+}
+function getBiasLabel(bias) {
+  const abs = Math.abs(bias);
+  if (abs < 0.2) return '⚖️ محايد';
+  if (abs < 0.4) return '⚠️ خفيف';
+  return '🔴 قوي';
+}
+
+// ─── FILTERS & SEARCH (#3) ───────────────────────────────────
+function applyFilters() {
+  let articles = [...STATE.articles];
+
+  // Category filter
+  if (STATE.currentCategory !== 'all') {
+    articles = articles.filter(a => a.category === STATE.currentCategory);
+  }
+
+  // Search filter
+  if (STATE.searchQuery) {
+    const q = STATE.searchQuery.toLowerCase();
+    articles = articles.filter(a =>
+      a.title.includes(STATE.searchQuery) ||
+      a.summary.includes(STATE.searchQuery) ||
+      a.sourceName.includes(STATE.searchQuery) ||
+      a.title.toLowerCase().includes(q) ||
+      a.summary.toLowerCase().includes(q)
+    );
+  }
+
+  // Sort
+  if (STATE.currentSort === 'trending') {
+    articles.sort((a,b) => b.trendScore - a.trendScore);
+  } else if (STATE.currentSort === 'source') {
+    articles.sort((a,b) => a.sourceName.localeCompare(b.sourceName));
+  } else {
+    articles.sort((a,b) => new Date(b.date) - new Date(a.date));
+  }
+
+  STATE.filtered = articles;
+  renderCurrentView();
+}
+
+function handleSearch(query) {
+  STATE.searchQuery = query;
+  const clear = document.getElementById('searchClear');
+  if (clear) clear.style.display = query ? 'block' : 'none';
+  const input = document.getElementById('searchInput');
+  if (input && input.value !== query) input.value = query;
+  applyFilters();
+}
+
+function clearSearch() {
+  STATE.searchQuery = '';
+  const input = document.getElementById('searchInput');
+  if (input) input.value = '';
+  const clear = document.getElementById('searchClear');
+  if (clear) clear.style.display = 'none';
+  applyFilters();
+}
+
+function filterByCategory(cat, btn) {
+  STATE.currentCategory = cat;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  applyFilters();
+}
+
+function sortNews(val) {
+  STATE.currentSort = val;
+  applyFilters();
+}
+
+// ─── VIEW MANAGEMENT ──────────────────────────────────────────
+function setView(view, btn) {
+  STATE.currentView = view;
+  document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  document.getElementById('gridView').style.display = view === 'grid' ? 'block' : 'none';
+  document.getElementById('clusterView').style.display = view === 'cluster' ? 'block' : 'none';
+  document.getElementById('favoritesView').style.display = view === 'favorites' ? 'block' : 'none';
+  document.getElementById('biasView').style.display = view === 'bias' ? 'block' : 'none';
+
+  renderCurrentView();
+}
+
+function renderCurrentView() {
+  switch(STATE.currentView) {
+    case 'grid': renderGrid(); break;
+    case 'cluster': renderClusters(); break;
+    case 'favorites': renderFavoritesView(); break;
+    case 'bias': renderBiasView(); break;
+  }
+}
+
+// ─── RENDER GRID ──────────────────────────────────────────────
+function renderGrid() {
+  const grid = document.getElementById('newsGrid');
+  if (!grid) return;
+
+  if (STATE.filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-text">لا توجد أخبار تطابق بحثك</div>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = STATE.filtered.map((article, i) => renderCard(article, i === 0 && !STATE.searchQuery)).join('');
+}
+
+function renderCard(a, featured = false) {
+  const isFav = STATE.favorites.some(f => f.id === a.id);
+  const cluster = STATE.clusters.find(c => c.id === a.clusterGroup);
+  const biasClass = getBiasClass(a.bias);
+  const biasLabel = getBiasLabel(a.bias);
+  const timeStr = formatRelativeTime(a.date);
+
+  const imgHtml = a.image
+    ? `<img src="${a.image}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'card-img-placeholder\\'>${a.sourceIcon || '📰'}</div>'">`
+    : `<div class="card-img-placeholder">${a.sourceIcon || '📰'}</div>`;
+
+  return `
+    <div class="news-card${featured ? ' featured' : ''}" onclick="openArticle('${a.id}')">
+      <div class="card-img">
+        ${imgHtml}
+        <div class="source-badge">${a.sourceName}</div>
+        ${STATE.settings.bias ? `<div class="bias-badge ${biasClass}">${biasLabel}</div>` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-category">${getCategoryLabel(a.category)}</div>
+        <div class="card-title">${a.title}</div>
+        ${a.aiSummary
+          ? `<div><div class="ai-label">✨ ملخص ذكي</div><div class="card-summary ai-summary">${a.aiSummary}</div></div>`
+          : `<div class="card-summary">${a.summary}</div>`
+        }
+        <div class="card-footer">
+          <span class="card-time">🕐 ${timeStr}</span>
+          ${cluster ? `<span class="cluster-badge">🔗 ${cluster.articles.length} مصادر</span>` : ''}
+          <div class="card-actions">
+            <button class="action-btn ${isFav ? 'favorited' : ''}" onclick="event.stopPropagation();toggleFavorite('${a.id}')" title="حفظ">
+              ${isFav ? '❤️' : '🤍'}
+            </button>
+            <button class="action-btn" onclick="event.stopPropagation();speakArticle('${a.id}')" title="استمع">
+              🔊
+            </button>
+            ${STATE.settings.aiSummary && STATE.openaiKey && !a.aiSummary
+              ? `<button class="action-btn" onclick="event.stopPropagation();summarizeArticle('${a.id}')" title="تلخيص ذكي">✨</button>`
+              : ''
+            }
+            <button class="action-btn" onclick="event.stopPropagation();window.open('${a.url}','_blank')" title="افتح المصدر">🔗</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ─── CLUSTER VIEW (#4) ───────────────────────────────────────
+function renderClusters() {
+  const container = document.getElementById('clusterContainer');
+  if (!container) return;
+
+  if (STATE.clusters.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">🔗</div><div class="empty-text">لا توجد قصص متشابهة حالياً</div></div>`;
+    return;
+  }
+
+  container.innerHTML = STATE.clusters.map(c => `
+    <div class="cluster-group">
+      <div class="cluster-header" onclick="toggleCluster('${c.id}')">
+        <span class="cluster-icon">${c.icon}</span>
+        <span class="cluster-topic">${c.topic}</span>
+        <span class="cluster-count">${c.articles.length} مصادر</span>
+        <span class="cluster-toggle" id="toggle_${c.id}">▼</span>
+      </div>
+      <div class="cluster-items open" id="items_${c.id}">
+        ${c.articles.map(a => `
+          <div class="cluster-item" onclick="openArticle('${a.id}')">
+            <span class="cluster-item-source">${a.sourceName}</span>
+            <span class="cluster-item-title">${a.title}</span>
+            <span class="cluster-item-time">${formatRelativeTime(a.date)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCluster(id) {
+  const items = document.getElementById(`items_${id}`);
+  const toggle = document.getElementById(`toggle_${id}`);
+  if (items) {
+    items.classList.toggle('open');
+    if (toggle) toggle.classList.toggle('open');
+  }
+}
+
+// ─── FAVORITES VIEW (#6) ─────────────────────────────────────
+function toggleFavorite(id) {
+  const article = STATE.articles.find(a => a.id === id);
+  if (!article) return;
+
+  const idx = STATE.favorites.findIndex(f => f.id === id);
+  if (idx >= 0) {
+    STATE.favorites.splice(idx, 1);
+    toast('تمت إزالة الخبر من المحفوظات');
+  } else {
+    STATE.favorites.unshift({ ...article, savedAt: new Date().toISOString() });
+    toast('تمت إضافة الخبر إلى المحفوظات ❤️', 'success');
+  }
+
+  localStorage.setItem('ara_favorites', JSON.stringify(STATE.favorites));
+  renderSidebar();
+  renderCurrentView();
+}
+
+function renderFavoritesView() {
+  const grid = document.getElementById('favoritesGrid');
+  if (!grid) return;
+
+  if (STATE.favorites.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">❤️</div><div class="empty-text">لم تحفظ أي خبر بعد. اضغط على 🤍 لحفظ الأخبار.</div></div>`;
+    return;
+  }
+
+  grid.innerHTML = STATE.favorites.map(a => renderCard(a)).join('');
+}
+
+function renderSidebar() {
+  // Favorites sidebar
+  const favEl = document.getElementById('favListSidebar');
+  if (favEl) {
+    if (STATE.favorites.length === 0) {
+      favEl.innerHTML = '<div style="color:var(--text3);font-size:0.82rem">لم تحفظ أي خبر بعد</div>';
+    } else {
+      favEl.innerHTML = STATE.favorites.slice(0, 5).map(f => `
+        <div class="fav-item" onclick="openArticle('${f.id}')">
+          <div style="flex:1">
+            <div class="fav-item-title">${f.title}</div>
+            <div class="fav-source">${f.sourceName}</div>
+          </div>
+          <span class="fav-remove" onclick="event.stopPropagation();toggleFavorite('${f.id}')">✕</span>
+        </div>
+      `).join('');
+    }
+  }
+
+  // Source stats
+  const statsEl = document.getElementById('sourceStats');
+  if (statsEl) {
+    const counts = {};
+    STATE.articles.forEach(a => counts[a.sourceName] = (counts[a.sourceName] || 0) + 1);
+    const sorted = Object.entries(counts).sort((a,b) => b[1]-a[1]).slice(0, 6);
+    statsEl.innerHTML = sorted.map(([name, count]) => `
+      <div class="source-stat">
+        <span class="source-stat-name">${name}</span>
+        <span class="source-stat-count">${count}</span>
+      </div>
+    `).join('');
+  }
+}
+
+// ─── BIAS VIEW (#9) ──────────────────────────────────────────
+function renderBiasView() {
+  const container = document.getElementById('biasContainer');
+  if (!container) return;
+
+  const biasData = STATE.biasData;
+  if (!biasData || biasData.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">⚖️</div><div class="empty-text">لا توجد بيانات كافية لتحليل التحيز</div></div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="sidebar-card" style="max-width:800px">
+      <div class="sidebar-title">⚖️ تحليل التحيز الإعلامي المقارن</div>
+      <p style="font-size:0.82rem;color:var(--text3);margin-bottom:16px">يتم قياس التحيز بناءً على أسلوب الصياغة وزاوية التغطية. 0 = محايد تماماً.</p>
+      <div style="display:grid;gap:12px">
+        ${biasData.map(d => {
+          const pct = Math.abs(d.avg) * 100;
+          const color = pct < 20 ? '#10b981' : pct < 40 ? '#f59e0b' : '#ef4444';
+          const dir = d.avg > 0 ? 'إيجابي' : 'سلبي';
+          return `
+            <div style="background:var(--bg2);border-radius:10px;padding:14px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <span style="font-weight:700">${d.name}</span>
+                <span style="color:${color};font-size:0.82rem">${pct.toFixed(0)}% ${dir}</span>
+              </div>
+              <div style="background:var(--bg3);border-radius:4px;height:10px;overflow:hidden">
+                <div style="height:100%;width:${Math.min(100,pct)}%;background:${color};border-radius:4px;transition:width 0.6s ease"></div>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text3);margin-top:4px">${d.count} خبر محلل</div>
+            </div>`;
+        }).join('')}
+      </div>
+      <div style="margin-top:20px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:14px">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:8px">📊 نصيحة القراءة المتوازنة</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.7">
+          للحصول على صورة متوازنة، اقرأ الأخبار من مصادر متعددة ذات توجهات مختلفة.
+          المصادر الأكثر حيادية: <strong style="color:var(--accent)">${biasData.filter(d => Math.abs(d.avg) < 0.2).map(d => d.name).join(' ، ')}</strong>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ─── ARTICLE MODAL ────────────────────────────────────────────
+function openArticle(id) {
+  const article = STATE.articles.find(a => a.id === id) || STATE.favorites.find(a => a.id === id);
+  if (!article) return;
+  STATE.currentArticle = article;
+
+  const isFav = STATE.favorites.some(f => f.id === id);
+  const cluster = STATE.clusters.find(c => c.id === article.clusterGroup);
+  const relatedFromCluster = cluster ? cluster.articles.filter(a => a.id !== id).slice(0, 3) : [];
+
+  const biasHtml = STATE.settings.bias ? `
+    <div class="modal-bias-section">
+      <div class="modal-bias-title">⚖️ تحليل التحيز</div>
+      <div class="bias-chart">
+        <div class="bias-row">
+          <span class="bias-source-name">${article.sourceName}</span>
+          <div class="bias-bar-wrap">
+            <div class="bias-bar" style="width:${Math.min(100, Math.abs(article.bias)*100)}%;background:${Math.abs(article.bias)<0.2?'#10b981':Math.abs(article.bias)<0.4?'#f59e0b':'#ef4444'}"></div>
+          </div>
+          <span style="font-size:0.75rem;color:var(--text3)">${getBiasLabel(article.bias)}</span>
+        </div>
+      </div>
+    </div>` : '';
+
+  const relatedHtml = relatedFromCluster.length > 0 ? `
+    <div class="modal-related">
+      <div class="modal-related-title">🔗 نفس القصة من مصادر أخرى (${cluster.articles.length} مصادر)</div>
+      ${relatedFromCluster.map(r => `
+        <div class="modal-related-item" onclick="openArticle('${r.id}')">
+          <span style="font-size:0.75rem;background:var(--bg3);padding:2px 8px;border-radius:10px;color:var(--text2)">${r.sourceName}</span>
+          <span style="font-size:0.82rem;color:var(--text2)">${r.title}</span>
+        </div>
+      `).join('')}
+    </div>` : '';
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-title">${article.title}</div>
+    <div class="modal-source-row">
+      <span class="modal-source-badge">${article.sourceIcon} ${article.sourceName}</span>
+      <span class="modal-time">🕐 ${formatRelativeTime(article.date)}</span>
+      <span class="modal-source-badge" style="background:rgba(59,130,246,0.1);color:var(--accent2)">${getCategoryLabel(article.category)}</span>
+    </div>
+    ${article.aiSummary ? `
+      <div class="modal-ai-summary">
+        <div class="modal-ai-label">✨ ملخص ذكي بالذكاء الاصطناعي</div>
+        <div class="modal-summary-text">${article.aiSummary}</div>
+      </div>` : `
+      <div style="font-size:0.88rem;line-height:1.7;color:var(--text2);margin-bottom:16px">${article.summary}</div>`
+    }
+    ${biasHtml}
+    ${relatedHtml}
+    <div class="modal-actions">
+      <button class="modal-btn primary" onclick="window.open('${article.url}','_blank')">🔗 اقرأ المقال كاملاً</button>
+      <button class="modal-btn" onclick="toggleFavorite('${article.id}');this.textContent='${isFav?'🤍 أزل':'❤️ محفوظ'}'">${isFav ? '❤️ محفوظ' : '🤍 احفظ'}</button>
+      <button class="modal-btn" onclick="speakArticle('${article.id}')">🔊 استمع</button>
+      ${STATE.settings.aiSummary && STATE.openaiKey && !article.aiSummary
+        ? `<button class="modal-btn" onclick="summarizeArticle('${article.id}')">✨ لخّص</button>` : ''}
+    </div>
+  `;
+
+  document.getElementById('articleModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('articleModal').classList.remove('open');
+}
+
+// Close modal on overlay click
+document.getElementById('articleModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ─── AI SUMMARIZATION (#2) ───────────────────────────────────
+async function summarizeArticle(id) {
+  const article = STATE.articles.find(a => a.id === id) || STATE.favorites.find(a => a.id === id);
+  if (!article || !STATE.openaiKey) {
+    if (!STATE.openaiKey) {
+      toast('أضف مفتاح OpenAI API في الإعدادات أولاً', 'error');
+    }
+    return;
+  }
+
+  // Check cache
+  if (STATE.summaryCache[id]) {
+    article.aiSummary = STATE.summaryCache[id];
+    renderCurrentView();
+    if (STATE.currentArticle?.id === id) openArticle(id);
+    return;
+  }
+
+  toast('جارٍ التلخيص بالذكاء الاصطناعي... ✨');
+
+  try {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${STATE.openaiKey}`
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        messages: [{
+          role: 'system',
+          content: 'أنت محرر أخبار عربي محترف. لخّص الخبر التالي في جملتين أو ثلاث جمل واضحة وموجزة باللغة العربية الفصحى.'
+        }, {
+          role: 'user',
+          content: `عنوان: ${article.title}\n\nالمحتوى: ${article.summary}`
+        }],
+        max_tokens: 200,
+        temperature: 0.3
+      })
+    });
+
+    if (!response.ok) throw new Error(`OpenAI API Error: ${response.status}`);
+
+    const data = await response.json();
+    const summary = data.choices?.[0]?.message?.content?.trim();
+    if (!summary) throw new Error('No summary returned');
+
+    article.aiSummary = summary;
+    STATE.summaryCache[id] = summary;
+    localStorage.setItem('ara_summary_cache', JSON.stringify(STATE.summaryCache));
+
+    // Update favorites if it's there
+    const favIdx = STATE.favorites.findIndex(f => f.id === id);
+    if (favIdx >= 0) STATE.favorites[favIdx].aiSummary = summary;
+    localStorage.setItem('ara_favorites', JSON.stringify(STATE.favorites));
+
+    renderCurrentView();
+    if (STATE.currentArticle?.id === id) openArticle(id);
+    toast('تم التلخيص بنجاح! ✨', 'success');
+
+  } catch(e) {
+    console.error('Summarize error:', e);
+    toast('فشل التلخيص: ' + e.message, 'error');
+  }
+}
+
+// Batch summarize top articles
+async function batchSummarize() {
+  if (!STATE.openaiKey || !STATE.settings.aiSummary) return;
+  const toSummarize = STATE.filtered.slice(0, 3).filter(a => !a.aiSummary && !STATE.summaryCache[a.id]);
+  for (const article of toSummarize) {
+    await summarizeArticle(article.id);
+    await new Promise(r => setTimeout(r, 500)); // rate limit
+  }
+}
+
+// ─── TTS ARABIC AUDIO (#8) ───────────────────────────────────
+let currentUtterance = null;
+let isPlaying = false;
+
+async function speakArticle(id) {
+  const article = STATE.articles.find(a => a.id === id) || STATE.favorites.find(a => a.id === id);
+  if (!article) return;
+
+  const text = `${article.title}. ${article.aiSummary || article.summary}`;
+  const provider = STATE.settings.ttsProvider || 'browser';
+
+  if (provider === 'openai' && STATE.openaiKey) {
+    await speakWithOpenAI(text, article.title);
+  } else {
+    speakWithBrowser(text, article.title);
+  }
+}
+
+function speakWithBrowser(text, title) {
+  if (!('speechSynthesis' in window)) {
+    toast('المتصفح لا يدعم تحويل النص إلى كلام', 'error');
+    return;
+  }
+
+  // Stop current
+  if (isPlaying) {
+    window.speechSynthesis.cancel();
+    isPlaying = false;
+    closePlayer();
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'ar-SA';
+  utterance.rate = parseFloat(STATE.settings.ttsSpeed || '1');
+  utterance.pitch = 1;
+
+  // Find Arabic voice
+  const voices = window.speechSynthesis.getVoices();
+  const arabicVoice = voices.find(v => v.lang.startsWith('ar'));
+  if (arabicVoice) utterance.voice = arabicVoice;
+
+  utterance.onstart = () => {
+    isPlaying = true;
+    showAudioPlayer(title);
+  };
+  utterance.onend = () => {
+    isPlaying = false;
+    closePlayer();
+  };
+  utterance.onerror = () => {
+    isPlaying = false;
+    closePlayer();
+  };
+
+  currentUtterance = utterance;
+  window.speechSynthesis.speak(utterance);
+}
+
+async function speakWithOpenAI(text, title) {
+  if (!STATE.openaiKey) return;
+  toast('جارٍ تحضير الصوت... 🔊');
+
+  try {
+    const response = await fetch('https://api.openai.com/v1/audio/speech', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${STATE.openaiKey}`
+      },
+      body: JSON.stringify({
+        model: 'tts-1',
+        input: text.slice(0, 4096),
+        voice: 'onyx',
+        speed: parseFloat(STATE.settings.ttsSpeed || '1')
+      })
+    });
+
+    if (!response.ok) throw new Error('TTS API Error');
+
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+
+    audio.onplay = () => { isPlaying = true; showAudioPlayer(title); };
+    audio.onended = () => { isPlaying = false; closePlayer(); URL.revokeObjectURL(url); };
+    audio.onerror = () => { isPlaying = false; closePlayer(); };
+
+    STATE.currentAudio = audio;
+    await audio.play();
+    toast('يُشغّل الصوت... 🔊', 'success');
+
+  } catch(e) {
+    console.error('OpenAI TTS error:', e);
+    toast('فشل تشغيل الصوت، سيتم استخدام صوت المتصفح', 'error');
+    speakWithBrowser(text, title);
+  }
+}
+
+function showAudioPlayer(title) {
+  const player = document.getElementById('audio-player');
+  const titleEl = document.getElementById('playerTitle');
+  if (player) player.classList.add('visible');
+  if (titleEl) titleEl.textContent = title;
+}
+
+function togglePlayback() {
+  if (STATE.currentAudio) {
+    if (STATE.currentAudio.paused) {
+      STATE.currentAudio.play();
+      document.getElementById('playerPlayBtn').textContent = '⏸';
+    } else {
+      STATE.currentAudio.pause();
+      document.getElementById('playerPlayBtn').textContent = '▶️';
+    }
+  } else if (currentUtterance) {
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+      document.getElementById('playerPlayBtn').textContent = '⏸';
+    } else {
+      window.speechSynthesis.pause();
+      document.getElementById('playerPlayBtn').textContent = '▶️';
+    }
+  }
+}
+
+function closePlayer() {
+  if (STATE.currentAudio) { STATE.currentAudio.pause(); STATE.currentAudio = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  isPlaying = false;
+  const player = document.getElementById('audio-player');
+  if (player) player.classList.remove('visible');
+}
+
+// ─── NOTIFICATIONS (#1) ──────────────────────────────────────
+async function requestNotificationPermission() {
+  if (!('Notification' in window)) {
+    toast('المتصفح لا يدعم الإشعارات', 'error');
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+  if (permission === 'granted') {
+    STATE.settings.notifications = true;
+    saveSettings();
+    const toggle = document.getElementById('notifToggle');
+    if (toggle) toggle.classList.add('on');
+    toast('تم تفعيل الإشعارات! ✅', 'success');
+    testNotification();
+  } else {
+    toast('تم رفض إذن الإشعارات', 'error');
+  }
+}
+
+function testNotification() {
+  if (Notification.permission === 'granted') {
+    new Notification('مجمع الأخبار العربية', {
+      body: 'تم تفعيل الإشعارات! ستصلك أهم الأخبار العاجلة.',
+      icon: '/icon-192.png',
+      dir: 'rtl',
+      lang: 'ar'
+    });
+  }
+}
+
+function checkBreakingNews(articles) {
+  if (!STATE.settings.notifications || Notification.permission !== 'granted') return;
+
+  const breakingKeywords = ['عاجل','عاجلاً','للتو','الآن','طارئ','خطر','حريق','زلزال','فيضان','هجوم','انفجار','اغتيال','إعلان'];
+  const lastCheck = parseInt(localStorage.getItem('ara_last_notif') || '0');
+  const now = Date.now();
+
+  articles.forEach(a => {
+    const articleTime = new Date(a.date).getTime();
+    if (articleTime > lastCheck && breakingKeywords.some(kw => a.title.includes(kw))) {
+      new Notification(`⚡ ${a.sourceName}`, {
+        body: a.title,
+        dir: 'rtl',
+        lang: 'ar',
+        tag: a.id
+      });
+
+      // Add to notifications list
+      STATE.notifications.unshift({
+        id: a.id,
+        title: a.title,
+        source: a.sourceName,
+        time: a.date
+      });
+    }
+  });
+
+  localStorage.setItem('ara_last_notif', now.toString());
+  localStorage.setItem('ara_notifications', JSON.stringify(STATE.notifications.slice(0, 20)));
+  updateNotifUI();
+}
+
+function updateNotifUI() {
+  const count = STATE.notifications.length;
+  const countEl = document.getElementById('notifCount');
+  if (countEl) {
+    countEl.textContent = count;
+    countEl.style.display = count > 0 ? 'inline' : 'none';
+  }
+
+  const list = document.getElementById('notifList');
+  if (list && STATE.notifications.length > 0) {
+    list.innerHTML = STATE.notifications.slice(0, 5).map(n => `
+      <div class="notif-item" onclick="openArticle('${n.id}')">
+        <div class="notif-item-title">${n.title}</div>
+        <div class="notif-item-time">${n.source} — ${formatRelativeTime(n.time)}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function toggleNotifications() {
+  const dropdown = document.getElementById('notifDropdown');
+  if (dropdown) dropdown.classList.toggle('open');
+  updateNotifUI();
+}
+
+// Close notifications dropdown on outside click
+document.addEventListener('click', (e) => {
+  if (!document.getElementById('notifWrap')?.contains(e.target)) {
+    document.getElementById('notifDropdown')?.classList.remove('open');
+  }
+});
+
+// ─── AUTO REFRESH (#1 Smart) ──────────────────────────────────
+function setupAutoRefresh() {
+  if (STATE.settings.autoRefresh) {
+    // Refresh every 5 minutes
+    setInterval(() => {
+      if (!document.hidden) {
+        sessionStorage.removeItem('ara_articles');
+        STATE.lastFetch = 0;
+        fetchAllNews();
+      }
+    }, 5 * 60 * 1000);
+  }
+
+  // Visibility change refresh
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - STATE.lastFetch > 5 * 60 * 1000) {
+      fetchAllNews();
+    }
+  });
+}
+
+// ─── SETTINGS ─────────────────────────────────────────────────
+function loadSettings() {
+  const s = STATE.settings;
+  const setToggle = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.className = `toggle ${val ? 'on' : ''}`;
+  };
+  setToggle('aiSummaryToggle', s.aiSummary);
+  setToggle('autoRefreshToggle', s.autoRefresh);
+  setToggle('notifToggle', s.notifications);
+  setToggle('biasToggle', s.bias);
+  setToggle('clusterToggle', s.clustering);
+
+  const ttsEl = document.getElementById('ttsProvider');
+  if (ttsEl) ttsEl.value = s.ttsProvider || 'browser';
+  const speedEl = document.getElementById('ttsSpeed');
+  if (speedEl) speedEl.value = s.ttsSpeed || '1';
+
+  if (STATE.openaiKey) {
+    const el = document.getElementById('openaiKey');
+    if (el) el.value = STATE.openaiKey;
+  }
+}
+
+function toggleFeature(feature, btn) {
+  STATE.settings[feature] = !STATE.settings[feature];
+  btn.classList.toggle('on', STATE.settings[feature]);
+  saveSettings();
+  if (feature === 'notifications' && STATE.settings[feature]) {
+    requestNotificationPermission();
+  }
+}
+
+function saveSetting(key, value) {
+  STATE.settings[key] = value;
+  saveSettings();
+}
+
+function saveSettings() {
+  localStorage.setItem('ara_settings', JSON.stringify(STATE.settings));
+}
+
+function saveApiKey(key) {
+  STATE.openaiKey = key;
+  localStorage.setItem('ara_openai_key', key);
+}
+
+function toggleSettings() {
+  document.getElementById('settings-panel').classList.toggle('open');
+  document.getElementById('settingsOverlay').classList.toggle('open');
+}
+
+function setupSourceToggles() {
+  const container = document.getElementById('sourceToggles');
+  if (!container) return;
+
+  container.innerHTML = SOURCES.map(s => {
+    const enabled = localStorage.getItem(`ara_source_${s.id}`) !== 'false';
+    return `
+      <div class="settings-item">
+        <span class="settings-label">${s.icon} ${s.name}</span>
+        <button class="toggle ${enabled ? 'on' : ''}" onclick="toggleSource('${s.id}', this)"></button>
+      </div>`;
+  }).join('');
+}
+
+function toggleSource(id, btn) {
+  const current = localStorage.getItem(`ara_source_${id}`) !== 'false';
+  const next = !current;
+  localStorage.setItem(`ara_source_${id}`, next.toString());
+  btn.classList.toggle('on', next);
+}
+
+function clearCache() {
+  sessionStorage.removeItem('ara_articles');
+  localStorage.removeItem('ara_summary_cache');
+  STATE.summaryCache = {};
+  STATE.lastFetch = 0;
+  toast('تم مسح التخزين المؤقت', 'success');
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────
+function cleanHTML(html) {
+  if (!html) return '';
+  return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function extractImageFromHTML(html) {
+  if (!html) return '';
+  const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return match ? match[1] : '';
+}
+
+function formatRelativeTime(dateStr) {
+  if (!dateStr) return '';
+  try {
+    const date = new Date(dateStr);
+    const diff = Date.now() - date.getTime();
+    const mins = Math.floor(diff / 60000);
+    if (mins < 1) return 'الآن';
+    if (mins < 60) return `منذ ${mins} دقيقة`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `منذ ${hours} ساعة`;
+    const days = Math.floor(hours / 24);
+    if (days < 7) return `منذ ${days} يوم`;
+    return date.toLocaleDateString('ar-SA');
+  } catch {
+    return dateStr;
+  }
+}
+
+function getCategoryLabel(cat) {
+  const labels = {
+    politics: '🏛 سياسة', economy: '💰 اقتصاد', technology: '💻 تكنولوجيا',
+    sports: '⚽ رياضة', health: '🏥 صحة', science: '🔭 علوم',
+    culture: '🎭 ثقافة', world: '🌍 العالم'
+  };
+  return labels[cat] || '📰 عام';
+}
+
+function toast(message, type = '') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'} ${message}`;
+  container.appendChild(t);
+
+  setTimeout(() => {
+    t.style.animation = 'none';
+    t.style.opacity = '0';
+    t.style.transition = 'opacity 0.3s';
+    setTimeout(() => t.remove(), 300);
+  }, 3500);
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal();
+    toggleSettings();
+    document.getElementById('notifDropdown')?.classList.remove('open');
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+    e.preventDefault();
+    document.getElementById('searchInput')?.focus();
+  }
+});
+
+// Load voices for browser TTS
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+}
+</script>
+</body>
+</html>
